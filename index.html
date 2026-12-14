@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Sora — ресторан в Экибастузе</title>
+<meta name="claude:search" content="Прототип сайта ресторана Sora в Экибастузе. Схема зала с видом сверху: барная стойка, столы у окна с диванами, столы на двоих. Можно выбрать стол и забронировать, посмотреть меню и заказать полуфабрикаты. Спокойный светлый дизайн с тёмной темой.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f3ef;--ink:#1c2231;--mut:#5d6677;--sky:#9db9cc;--brass:#a3834a;--card:#fff;--line:#d9dcd6;--busy:#cfd3d8;--onb:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121825;--ink:#eceee9;--mut:#9aa4b5;--sky:#4d6b82;--brass:#c9a766;--card:#1b2332;--line:#2b3547;--busy:#2a3240;--onb:#121825;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121825;--ink:#eceee9;--mut:#9aa4b5;--sky:#4d6b82;--brass:#c9a766;--card:#1b2332;--line:#2b3547;--busy:#2a3240;--onb:#121825;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Golos Text",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.logo{font:600 56px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;margin:0}
+.logo small{display:block;font:400 14px "Golos Text",sans-serif;letter-spacing:0;color:var(--mut);margin-top:4px}
+.contacts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--mut)}
+.contacts a{color:var(--ink);text-decoration-color:var(--brass);text-underline-offset:3px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:6px}
+nav button{font:500 17px "Golos Text",sans-serif;background:none;border:0;color:var(--mut);padding:12px 18px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--brass)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.z:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+h2{font:600 32px/1.15 "Cormorant Garamond",Georgia,serif;margin:26px 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.hall{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.hall{grid-template-columns:1.7fr 1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+svg{width:100%;height:auto;display:block}
+.room{fill:none;stroke:var(--ink);stroke-width:3}
+.win{stroke:var(--sky);stroke-width:8;stroke-linecap:round}
+.tbl{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.sofa{fill:var(--sky);stroke:var(--ink);stroke-width:1.5}
+.chair{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.bar{fill:var(--ink)}
+.z{cursor:pointer}.z:hover .tbl,.z:hover .bar{stroke:var(--brass);stroke-width:4}
+.z.busy{cursor:not-allowed;opacity:.45}.z.busy .tbl,.z.busy .sofa,.z.busy .chair,.z.busy .bar{fill:var(--busy)}
+.z.sel .tbl{fill:var(--brass)}.z.sel .bar{fill:var(--brass)}.z.sel .chair{fill:var(--brass)}
+text{font:500 14px "Golos Text",sans-serif;fill:var(--ink);pointer-events:none}.t2{fill:var(--mut);font-size:13px}.tb{fill:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);padding:8px 6px 2px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+form,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{margin:0;font-weight:600}
+.btn{display:inline-block;margin-top:16px;width:100%;background:var(--ink);color:var(--onb);border:0;border-radius:10px;padding:13px 16px;font:600 16px "Golos Text",sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+.ok{border-color:var(--brass);margin-top:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.cats button{white-space:nowrap;font:500 15px "Golos Text",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--onb);border-color:var(--ink)}
+.menu{display:grid;gap:0 40px;grid-template-columns:1fr}
+@media(min-width:800px){.menu{grid-template-columns:1fr 1fr}}
+.it{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:500}.it p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.pr{white-space:nowrap;display:flex;gap:10px;align-items:center}
+.tag{font-size:12px;color:var(--brass);border:1px solid var(--brass);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.add{background:none;border:1px solid var(--brass);color:var(--ink);border-radius:8px;padding:4px 10px;font:500 14px "Golos Text",sans-serif;cursor:pointer}
+.filt{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}.filt input{width:auto}
+#cart{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:18px 0}
+.line{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+footer{margin:36px 0 30px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <h1 class="logo">SORA<small>Ресторан · Экибастуз · ул. Абая, 72а, 1 этаж</small></h1>
+  <div class="contacts"><a href="tel:+77776940293">+7 777 694 02 93</a><a href="https://www.instagram.com/sora_restoran_ekb?avpt=YW53N2lncXF0a3o0" target="_blank" rel="noopener">Instagram @sora_restoran_ekb</a><span>Ежедневно 12:00–02:00</span></div>
+</header>
+<nav role="tablist"><button role="tab" id="tb1" aria-selected="true" data-t="hall">Зал и бронь</button><button role="tab" id="tb2" aria-selected="false" data-t="menu">Меню</button></nav>
+
+<main>
+<section id="hall">
+  <h2>Выберите место в зале</h2>
+  <p class="lead">Вид сверху. Нажмите на стол или барную стойку, затем укажите дату, время и гостей.</p>
+  <div class="hall">
+    <div>
+      <div class="plan"><svg id="svg" viewBox="0 0 800 520" role="img" aria-label="Схема зала ресторана Sora, вид сверху"></svg>
+      <div class="legend"><span><i style="background:var(--sky)"></i>диван</span><span><i style="background:var(--brass)"></i>ваш выбор</span><span><i style="background:var(--busy);border-color:var(--mut)"></i>занято</span></div></div>
+    </div>
+    <div>
+      <form id="bf" novalidate>
+        <p class="pick" id="pick">Место не выбрано</p>
+        <div class="row"><div><label for="d">Дата</label><input type="date" id="d" required></div><div><label for="tm">Время</label><select id="tm"></select></div></div>
+        <label for="g">Гостей</label><select id="g"></select>
+        <label for="nm">Имя</label><input id="nm" autocomplete="name" required>
+        <label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required>
+        <p id="err" style="color:#b3261e;font-size:14px;margin:10px 0 0" hidden></p>
+        <button class="btn" type="submit">Забронировать</button>
+      </form>
+      <div class="box ok" id="done" hidden><b>Заявка готова</b><p id="dt" style="margin:6px 0 0;color:var(--mut);font-size:15px"></p><a class="btn" id="wa" target="_blank" rel="noopener">Отправить в WhatsApp ресторана</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" hidden>
+  <h2>Меню</h2>
+  <p class="lead">Цены в тенге. Обслуживание 10%. Позиции с отметкой «полуфабрикат» можно заказать с собой в охлаждённом виде.</p>
+  <label class="filt"><input type="checkbox" id="pf"> Показать только полуфабрикаты</label>
+  <div class="cats" id="cats"></div>
+  <div class="menu" id="items"></div>
+  <div class="box ok" id="cart" hidden>
+    <b>Заказ полуфабрикатов</b>
+    <div id="cl"></div>
+    <div class="line"><b>Итого</b><b id="sum"></b></div>
+    <div class="row"><div><label for="cn">Имя</label><input id="cn" autocomplete="name"></div><div><label for="cp">Телефон</label><input id="cp" type="tel" autocomplete="tel"></div></div>
+    <label for="cd">Когда заберёте</label><input id="cd" placeholder="Например, завтра в 18:00">
+    <a class="btn" id="cw" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
+  </div>
+</section>
+</main>
+<footer>Sora · Экибастуз, Павлодарская область, ул. Абая, 72а · +7 777 694 02 93 · Ежедневно с 12:00 до 02:00<br>Прототип для согласования: бронь и заказ пока уходят сообщением в WhatsApp.</footer>
+</div>
+
+<script>
+const PH="77776940293";
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("ru-RU")+" ₸";
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("#hall").hidden=b.dataset.t!=="hall";$("#menu").hidden=b.dataset.t!=="menu";
+});
+/* ---------- hall ---------- */
+const places={b:{n:"Барная стойка",cap:9}};
+let svg='<rect class="room" x="20" y="20" width="760" height="490" rx="14"/><line class="win" x1="60" y1="20" x2="740" y2="20"/><text class="t2" x="400" y="46" text-anchor="middle">окна</text>';
+[130,290,450,610].forEach((c,i)=>{const id="w"+(i+1);places[id]={n:"Стол "+(i+1)+" у окна, диваны с двух сторон",cap:4};
+ svg+=`<g class="z" id="${id}" data-id="${id}" tabindex="0" role="button" aria-label="Стол ${i+1} у окна, 4 места"><rect class="sofa" x="${c-54}" y="64" width="22" height="120" rx="7"/><rect class="sofa" x="${c+32}" y="64" width="22" height="120" rx="7"/><rect class="tbl" x="${c-28}" y="64" width="56" height="120" rx="6"/><text x="${c}" y="130" text-anchor="middle">${i+1}</text></g>`});
+[200,400,600].forEach((c,i)=>{const id="t"+(i+1),k=i+5;places[id]={n:"Стол "+k+" на двоих",cap:2};
+ svg+=`<g class="z" id="${id}" data-id="${id}" tabindex="0" role="button" aria-label="Стол ${k}, 2 места"><circle class="chair" cx="${c}" cy="256" r="11"/><circle class="chair" cx="${c}" cy="324" r="11"/><rect class="tbl" x="${c-24}" y="268" width="48" height="44" rx="8"/><text x="${c}" y="295" text-anchor="middle">${k}</text></g>`});
+svg+='<g class="z" id="b" data-id="b" tabindex="0" role="button" aria-label="Барная стойка, 9 мест">';
+for(let i=0;i<9;i++)svg+=`<circle class="chair" cx="${180+i*55}" cy="424" r="12"/>`;
+svg+='<rect class="bar" x="150" y="452" width="500" height="42" rx="12"/><text class="tb" x="400" y="478" text-anchor="middle">Барная стойка</text></g>';
+svg+='<rect x="14" y="400" width="12" height="64" fill="var(--brass)" rx="3"/><text class="t2" x="40" y="436">вход</text>';
+$("#svg").innerHTML=svg;
+let sel=null;
+const d=$("#d"),tm=$("#tm"),g=$("#g");
+const today=new Date(),iso=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+d.value=iso;d.min=iso;
+["12:00","12:30"].concat([...Array(22)].map((_,i)=>(13+Math.floor(i/2))+":"+(i%2?"30":"00")),["00:00","00:30","01:00"]).forEach(t=>tm.add(new Option(t.padStart(5,"0"),t.padStart(5,"0"))));
+tm.value="19:00";
+const busy=id=>{let h=0;for(const ch of d.value+tm.value+id)h=(h*31+ch.charCodeAt(0))>>>0;return h%4===0};
+function refresh(){
+  document.querySelectorAll(".z").forEach(z=>{z.classList.toggle("busy",busy(z.dataset.id));z.classList.toggle("sel",z.dataset.id===sel);z.setAttribute("aria-disabled",busy(z.dataset.id))});
+  if(sel&&busy(sel))sel=null,document.querySelectorAll(".z.sel").forEach(z=>z.classList.remove("sel"));
+  $("#pick").textContent=sel?places[sel].n:"Место не выбрано";
+  const cap=sel?places[sel].cap:9,cur=+g.value||2;g.innerHTML="";
+  for(let i=1;i<=cap;i++)g.add(new Option(i+" "+(i===1?"гость":i<5?"гостя":"гостей"),i));
+  g.value=Math.min(cur,cap);
+}
+function pick(z){if(busy(z.dataset.id))return;sel=z.dataset.id;$("#done").hidden=true;refresh()}
+document.querySelectorAll(".z").forEach(z=>{z.onclick=()=>pick(z);z.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(z)}}});
+d.onchange=tm.onchange=refresh;refresh();
+$("#bf").onsubmit=e=>{e.preventDefault();const er=$("#err"),nm=$("#nm").value.trim(),ph=$("#ph").value.trim();
+  er.hidden=false;
+  if(!sel)return er.textContent="Выберите стол или барную стойку на схеме.";
+  if(!nm||ph.replace(/\D/g,"").length<10)return er.textContent="Укажите имя и телефон, чтобы мы могли подтвердить бронь.";
+  er.hidden=true;
+  const dd=new Date(d.value+"T12:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+  const txt=`Здравствуйте! Хочу забронировать: ${places[sel].n}, ${dd} в ${tm.value}, гостей: ${g.value}. Имя: ${nm}, тел. ${ph}`;
+  $("#dt").textContent=`${places[sel].n}, ${dd} в ${tm.value}, гостей: ${g.value}`;
+  $("#wa").href=`https://wa.me/${PH}?text=${encodeURIComponent(txt)}`;$("#done").hidden=false;
+};
+/* ---------- menu ---------- */
+const M=[
+["Завтраки",`Mousse mango & mint|2200|Рисовый мусс с конфи из манго и мяты
+Almond & Berry|2200|Миндальная каша киноа с ягодным конфи и орехами
+Velvet Chocolate|2200|Овсяная каша с фундуком и клубникой
+Green Bowl|2200|Каша с зелёной гречкой, соусом песто и яйцом криспи
+Pumpkin mango paste|2300|Овсяная каша, молоко клубничное
+Mukhlama|2300|Кукурузная каша с сыром сулугуни и моцареллой
+Яйцо Чилбир|2500|С чили, копчёными специями и свежими овощами
+Омлет крабовый по-королевски|2400|С устричным соусом
+Beef & Bagel|3800|Яйцо, руккола, черри, маслины, говяжьи колбаски, бейглы
+Bagel Brunch|3600|Куриные колбаски, фасоль, шампиньоны, кукуруза, бейглы, яйцо
+Luxury Breakfast|5100|Камамбер, авокадо, яйцо пашот, лосось, икра, тостерный хлеб
+Шакшука|3500|Яйцо, черри, перец болгарский, лук зелёный, паприка
+Бейгл творожный|1300|`],
+["Блинчики",`Блины с творогом, манго и семенами чиа|1590|
+Блины с сёмгой|1900|
+Блины классические|1200|
+Сырники|2500|С манго и со сливками
+Панкейки классические|2200|`],
+["Детское меню",`Детский сет Бургер|3600|Бургер с куриной котлетой, картофель фри, сок, 200 г
+Суп лапша с курицей|1700|
+Пельмени со сметаной|1800|
+Шашлычок из куриного филе|2400|
+Мини Бургер|1300|
+Компот|500|`],
+["Холодные закуски",`Sora Meat Carpaccio|6590|Казы, шужук, жая, курт
+Севиче из лосося|3490|Манговый соус, икра, крицини
+Вителио Тоннато|3390|Ростбиф с соусом тоннато и каперсами
+Русская закуска|3190|Картофель, сельдь, огурцы, квашеная капуста
+Cheese Platter|5990|Ассорти сыров, виноград, мёд
+Crudo m Blanch|7100|Морской сет с лососем, форелью, эскаларом, креветками, мидиями и скумбрией
+Овощное плато|3290|
+Соленья|3390|Пачатки, маслины, квашеная капуста, грибы, халапеньо
+Рулет из баклажан|3390|
+Карпаччо из садовых нарезок|5290|Яблоко, груша, нектарин, апельсин, виноград, банан, гранат
+Карпаччо из цитрусовых нарезок|5190|Апельсин, мандарин, грейпфрут, киви, ягоды
+Шпинатный рулет|3490|Шпинат, сёмга, крем Cheese
+Открытые суши|3500|Лосось или форель, рис, крем Cheese`],
+["Супы",`Пельмени с чёрной каракатицей|3600|
+Классические пельмени|3000||p
+Пельмени шпинатные|3500||p
+Уха финская|4500|Сёмга, судак, картофель, сливки
+Том-ям с рисом|3990|Креветки, мидии, сёмга, кальмары, рис, шампиньоны, черри
+Рамён с курицей|2800|
+Рамён с мясом|2900|
+Рамён сырный|2900|
+Крем-суп грибной|2590|
+Удон-Доши|2990|Шпинатные пельмени, удон лапша, кимчи в соевом соусе
+Солянка|3200|Оливки, маслины, колбаски, охотничьи колбаски, огурцы`],
+["Горячие закуски",`Креветки в кляре|3900|Крем Cheese, креветки в панировке
+Хотетс|3550|Куриное филе, кукурузная панировка, чесночный соус
+Тако ассорти|3590|Тунец, курица или мясо запечённое, сёмга, авокадо
+Чесночные гарлики|1190||p
+Наггетсы|1800||p
+Крылышки Баффало|2900|В кисло-сладком соусе BBQ|p
+Картофельные дольки|1650|С пармезаном|p
+Кольца из цукини|1800|
+Луковые кольца|1500||p
+Чечил жареный|1000|
+Сырные шарики|2250||p
+Бараньи семечки|1890|Мелко рубленные бараньи рёбра
+Костный мозг|3890|Соус тар-тар с томатами и гренки чесночные
+Креветки пивные|4500|`],
+["Салаты",`Цезарь с курицей|3390|
+Цезарь с креветкой|3490|
+Цезарь с сёмгой|3590|
+Хрустящие баклажаны|3590|Баклажан темпура, помидоры, сыр буррата, кинза
+Салат с креветками popcorn|3690|Креветки, руккола, черри, манго, ананас маринованный
+Салат с говяжьим языком|3690|
+Оливковый салат|3390|
+Салат Дубайский с фисташкой|3790|
+Салат из свёклы с нутом|3390|
+Карпаччо из помидор, свёклы с апельсином|3390|
+Греческий салат|3400|
+Салат с тунцом|3690|`],
+["Паста",`Букатини качо э пепе с мясом|3950|Брискет говяжий, соус мясной, пармезан
+Карбонара с лососем папарделли|3950|
+Альфредо с курицей и грибами|3900|
+Болоньезе|4190|Букатини, пармезан, фарш говяжий`],
+["Стейк и гриль",`Рибай|7990|
+Миньон|7990|
+Дорадо|8650|
+Сибас|8650|
+Сёмга|6590|
+Колбаски куриные|3190|Картофельные дольки, квашеная капуста|p
+Колбаски говяжьи|3290|Картофельные дольки, квашеная капуста|p
+Колбаски баранина|3390|Картофельные дольки, квашеная капуста|p`],
+["Сеты",`Пивной сет|6800|Чечил, луковые кольца, гарлики, сырные шарики, картофель фри
+Рыбный сет|10290|Кальмары, креветки, мидии, жареный чечил
+Колбасный сет|15990|Колбаски баранина, говядина, курица, охотничьи
+Мясной сет №1|17990|Баранина, куриное филе, утка, крыло, люля-кебаб
+Мясной сет №2|21990|
+Мясной сет №3|25990|
+Мясной сет №4|47990|`],
+["Бургеры",`Open chis burger|3100|
+Криспи чиз бургер|3200|
+Клаб сэндвич|3300|`],
+["Хлеб и соусы",`Хлебная корзина|1350|С маслом
+Хлеб чёрный|350|
+Чесночные хлебцы|890||p
+Лепёшка|550|
+Лаваш|350|
+Самса с курицей|370||p
+Самса с мясом|450||p
+Соус в ассортименте|350|Чимичурри, сырный, тар-тар, BBQ`],
+["Десерты",`Муссовый куб малина пломбир|3100|
+Мусс сердце|3100|
+Корпусные десерты|3100|
+Фисташковый|2500|
+Молочная девочка|2500|
+Сникерс|2500|
+Чизкейк|2500|
+Шоколад Казахстан|2500|`]
+].map(([c,s])=>[c,s.split("\n").map(l=>{const a=l.split("|");return{n:a[0],p:+a[1],d:a[2]||"",f:a[3]==="p"}})]);
+let cat=0;const cart={};
+function drawMenu(){
+  const only=$("#pf").checked;
+  $("#cats").innerHTML=M.map(([c],i)=>`<button aria-pressed="${!only&&i===cat}" data-i="${i}">${c}</button>`).join("");
+  const list=only?M.flatMap(([,a])=>a).filter(x=>x.f):M[cat][1];
+  $("#items").innerHTML=list.map(x=>`<div class="it"><div><b>${x.n}</b>${x.f?'<span class="tag">полуфабрикат</span>':""}${x.d?`<p>${x.d}</p>`:""}</div><div class="pr"><span>${fmt(x.p)}</span>${x.f?`<button class="add" data-n="${x.n}" data-p="${x.p}" aria-label="Добавить в заказ: ${x.n}">В заказ</button>`:""}</div></div>`).join("");
+}
+$("#cats").onclick=e=>{const b=e.target.closest("button");if(b){cat=+b.dataset.i;$("#pf").checked=false;drawMenu()}};
+$("#pf").onchange=drawMenu;
+$("#items").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const n=b.dataset.n;cart[n]=cart[n]||{p:+b.dataset.p,q:0};cart[n].q++;drawCart()};
+function drawCart(){
+  const ks=Object.keys(cart).filter(k=>cart[k].q>0);$("#cart").hidden=!ks.length;
+  $("#cl").innerHTML=ks.map(k=>`<div class="line"><span>${k}</span><span class="q"><button data-k="${k}" data-s="-1" aria-label="Меньше">−</button> ${cart[k].q} <button data-k="${k}" data-s="1" aria-label="Больше">+</button> &nbsp;${fmt(cart[k].p*cart[k].q)}</span></div>`).join("");
+  $("#sum").textContent=fmt(ks.reduce((s,k)=>s+cart[k].p*cart[k].q,0));linkCart();
+}
+$("#cl").onclick=e=>{const b=e.target.closest("button");if(!b)return;cart[b.dataset.k].q+=+b.dataset.s;drawCart()};
+function linkCart(){
+  const ks=Object.keys(cart).filter(k=>cart[k].q>0);
+  const t=`Здравствуйте! Хочу заказать полуфабрикаты: ${ks.map(k=>k+" × "+cart[k].q).join(", ")}. Итого: ${$("#sum").textContent}. Имя: ${$("#cn").value}, тел. ${$("#cp").value}. Заберу: ${$("#cd").value||"уточним"}`;
+  $("#cw").href=`https://wa.me/${PH}?text=${encodeURIComponent(t)}`;
+}
+["#cn","#cp","#cd"].forEach(s=>$(s).oninput=linkCart);
+drawMenu();
+</script>
+</body>
+</html>
